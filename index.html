@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clarté Attention Project</title>
+  <title>Acadicia Attention Programme — Participant Guide &amp; Practice Space</title>
+  <meta name="description" content="Acadicia Attention Programme: a six-week guided educational programme in attention, everyday behaviour and active reading." />
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +42,6 @@
       --dark: #b6b2a8;
       --muted: #7e7b76;
       --ink: #3a3836;
-      --placeholder: #7a5c32;
     }
 
     html {
@@ -131,7 +131,7 @@
       transition: max-height 0.34s ease;
     }
     .acc-item[data-open="true"] .accordion-content {
-      max-height: 900px;
+      max-height: 1600px;
     }
     .accordion-caret {
       transition: transform 0.24s ease;
@@ -147,8 +147,8 @@
       background: var(--canvas);
       color: var(--ink);
       border-radius: 16px;
-      padding: 0.85rem 1.1rem;
-      font-size: 0.925rem;
+      padding: 0.78rem 1rem;
+      font-size: 0.9rem;
       box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
       border: 1px solid transparent;
       transition: border-color 0.2s ease;
@@ -162,12 +162,7 @@
     }
 
     .prose-measure {
-      max-width: 60ch;
-    }
-
-    .ph {
-      color: var(--placeholder);
-      font-style: italic;
+      max-width: 62ch;
     }
 
     .tabular-nums {
@@ -252,228 +247,173 @@
 </head>
 <body class="bg-clarte-canvas text-clarte-ink min-h-screen flex flex-col">
 
-  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION (DESKTOP) -->
+  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION -->
   <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
     <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
-      <button type="button" onclick="navigate('home')" class="font-serif text-2xl tracking-[0.24em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
-        CLARTÉ
+      <button type="button" onclick="navigate('home')" class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
+        ACADICIA
       </button>
 
-      <nav class="hidden lg:flex items-center gap-2 text-[11px] tracking-[0.16em] uppercase font-medium" aria-label="Primary Navigation">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Home</button>
-        <button type="button" data-nav="programme" onclick="navigate('programme')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programme</button>
+      <nav class="hidden lg:flex items-center gap-1.5 text-[11px] tracking-[0.15em] uppercase font-medium" aria-label="Primary Navigation">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Overview</button>
+        <button type="button" data-nav="programme" onclick="navigate('programme')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Weeks 1–6</button>
         <button type="button" data-nav="method" onclick="navigate('method')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Method</button>
-        <button type="button" data-nav="practice" onclick="navigate('practice')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Practice</button>
-        <button type="button" data-nav="join" onclick="navigate('join')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Join</button>
+        <button type="button" data-nav="practice" onclick="navigate('practice')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Timer &amp; Plan</button>
+        <button type="button" data-nav="tracker" onclick="navigate('tracker')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Tracker</button>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-2">
-        <button type="button" onclick="navigate('about')" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">About</button>
-        <button type="button" onclick="navigate('faq')" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">FAQ</button>
-      </div>
-
-      <button type="button" id="mobile-toggle" onclick="toggleMobileMenu()" class="lg:hidden neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium" aria-expanded="false" aria-controls="mobile-menu">
-        Menu
+      <button type="button" onclick="resetNotesPrompt()" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
+        Reset Notes
       </button>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden max-w-5xl mx-auto mt-3 neu-card p-5">
-      <div class="flex flex-wrap gap-2">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-clarte-ink text-clarte-light">Home</button>
-        <button type="button" data-nav="programme" onclick="navigate('programme')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">Programme</button>
-        <button type="button" data-nav="method" onclick="navigate('method')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">Method</button>
-        <button type="button" data-nav="practice" onclick="navigate('practice')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">Practice</button>
-        <button type="button" data-nav="join" onclick="navigate('join')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">Join</button>
-        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">About</button>
-        <button type="button" data-nav="faq" onclick="navigate('faq')" class="nav-link px-4 py-2 rounded-full text-xs uppercase tracking-wider text-clarte-muted">FAQ</button>
-      </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
   <main class="flex-1">
 
-    <!-- 1. HOME -->
-    <section id="view-home" class="page-view active" aria-label="Home">
+    <!-- ========================================================= -->
+    <!-- 1. OVERVIEW                                               -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="page-view active" aria-label="Overview">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
 
         <div class="neu-card p-8 sm:p-12 md:p-16">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">A six-week guided programme</p>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-6">
-              Your attention shapes what you learn. What are you giving yours to?
+            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">Acadicia · Flagship Programme</p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-5">
+              Acadicia Attention Programme
             </h1>
-            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-9">
-              Clarté Attention Project is a six-week guided programme in sustained attention, behaviour awareness and active reading. It helps you observe how your attention behaves and practise engaging more deliberately with what you read and learn.
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-4">
+              A six-week guided educational programme in attention, everyday behaviour and active reading. Understand. Observe. Practise. Reflect. Measure.
             </p>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-              <button type="button" onclick="navigate('programme')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
-                Explore the Programme
-              </button>
-              <button type="button" onclick="navigate('practice')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
-                Try the Free Exercise
-              </button>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-8">
+              The goal is not perfect concentration. It is to develop a more informed and deliberate relationship with attention, supported by practice, reflection and realistic personal adjustments.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button type="button" onclick="navigate('programme')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Open Weeks 1–6</button>
+              <button type="button" onclick="navigate('practice')" class="neu-btn px-7 py-3.5 text-sm font-medium">Timer &amp; Personal Plan</button>
+              <button type="button" onclick="navigate('tracker')" class="neu-btn px-7 py-3.5 text-sm font-medium">Progress Record</button>
             </div>
           </div>
         </div>
 
-        <div class="space-y-4">
-          <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Further Reading</p>
-            <h2 class="font-serif text-3xl font-normal text-clarte-ink">Context &amp; boundaries</h2>
+        <!-- WHERE THIS SITS & SCOPE -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Within Acadicia</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Area 01 · Attention and concentration</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              This programme is the flagship starting offer within Acadicia’s first capability area. Its focus is deliberately specific: understanding attention, recognising everyday patterns that pull attention away, and practising ways to engage with reading and demanding activities more deliberately.
+            </p>
           </div>
 
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">The problem is not always that you lack ambition</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>You have things you want to understand, skills you want to develop and ambitions you want to bring to life. Perhaps you want to complete a degree, become better at your work, build a business, write a book or become exceptionally good at something that matters to you. But wanting something and giving it the sustained attention it requires are two different things.</p>
-                <p>You can genuinely want to learn and still struggle to stay with the learning. You can make time to read and discover that your mind has been elsewhere. You can intend to practise a skill, then repeatedly move towards something easier, quicker or more stimulating.</p>
-                <p>These experiences do not all have the same cause. Attention is influenced by the task, your environment, your energy, your thoughts and the habits you have developed. That is why simply telling yourself to concentrate may not be enough. The first step is to understand what is happening instead of treating every lapse as a personal failure.</p>
-              </div>
-            </div>
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Reasonable Expectations</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">What you can work towards</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              By the end of six weeks, you should have practised a set of usable strategies, reviewed your own observations and created a Personal Attention Plan. Outcomes depend on your circumstances and participation; the programme does not guarantee a particular increase in attention or achievement.
+            </p>
+          </div>
+        </div>
+
+        <!-- HOW TO USE & REQUIREMENTS -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="neu-card p-8 space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">How to use this programme</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Practical rules</h2>
+            <ul class="space-y-2 text-sm text-clarte-muted leading-relaxed list-disc list-inside">
+              <li>Complete the weeks in order; each has one main purpose and one central practice.</li>
+              <li>Read the short lessons, then do the activity.</li>
+              <li>Keep records simple and honest—for understanding, not proving performance.</li>
+              <li>If you miss a day, continue at the next realistic opportunity without restarting.</li>
+              <li>Use the environment you have; choose rest when genuinely needed.</li>
+            </ul>
           </div>
 
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">Why attention matters &amp; what you will practise</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-4 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>Information does not become knowledge simply because you encounter it. To understand an idea, you need to follow it, examine it, connect it with what you already know and sometimes return to it more than once. Reading the words is only the beginning; thinking about their meaning is part of the work.</p>
-                <p>Attention is not the only factor in achievement. Teaching, feedback, prior knowledge, opportunity, health, resources and practice all matter. But attention helps you engage with those things. It gives learning and effort room to do their work.</p>
-                <ul class="space-y-1.5 list-disc list-inside">
-                  <li>Staying with a chosen reading or learning activity for manageable periods.</li>
-                  <li>Noticing when your attention has moved away and returning without treating every lapse as failure.</li>
-                  <li>Recognising cues and situations connected to checking, scrolling and switching.</li>
-                  <li>Responding more deliberately to the urge to leave a task.</li>
-                  <li>Reading actively by asking questions, checking meaning and recalling important ideas.</li>
-                  <li>Using what you learn to create a realistic personal plan for continued practice.</li>
-                </ul>
-              </div>
+          <div class="neu-card p-8 space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">What you need</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Materials &amp; rhythm</h2>
+            <ul class="space-y-2 text-sm text-clarte-muted leading-relaxed list-disc list-inside">
+              <li>A phone, tablet or computer with internet access.</li>
+              <li>This browser workbook (auto-saved locally) or a notebook.</li>
+              <li>Reading material: a book, article, essay or suitable text.</li>
+              <li>A timer for baseline sessions and timed reading blocks.</li>
+            </ul>
+            <div class="neu-inset p-4 text-xs text-clarte-muted leading-relaxed">
+              <strong class="text-clarte-ink font-medium">Weekly loop:</strong> Learn → Practise → Review → Adjust → Practise again.
             </div>
           </div>
+        </div>
 
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">Who this is for — and what it is not</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>Clarté Attention Project is designed for adults who want to become more deliberate learners and give more consistent attention to the things they want to understand, practise or create.</p>
-                <ul class="space-y-1.5 list-disc list-inside">
-                  <li><strong class="text-clarte-ink font-medium">It is</strong> an educational programme about attention, behaviour awareness and active reading.</li>
-                  <li><strong class="text-clarte-ink font-medium">It is not</strong> medical treatment or a way to diagnose ADHD or any other condition.</li>
-                  <li><strong class="text-clarte-ink font-medium">It is not</strong> a phone detox. You do not have to quit social media or abandon your devices.</li>
-                  <li><strong class="text-clarte-ink font-medium">It is not</strong> a promise of uninterrupted concentration or permanent change.</li>
-                  <li><strong class="text-clarte-ink font-medium">It is not</strong> a shortcut to expertise or a guarantee of better grades, career success or other achievements.</li>
-                  <li><strong class="text-clarte-ink font-medium">It is not</strong> a productivity planner built around filling every hour. Rest and necessary breaks remain important.</li>
-                </ul>
-                <p class="text-xs">If you have persistent attention difficulties or concerns about your health, seek advice from a qualified healthcare professional. This programme does not replace professional assessment or care.</p>
-              </div>
-            </div>
+        <!-- SIX-WEEK ROADMAP -->
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Six-Week Roadmap</p>
+          <h2 class="font-serif text-3xl text-clarte-ink mb-6">Progression &amp; outcomes</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-clarte-dark/50 text-[11px] tracking-[0.16em] uppercase text-clarte-muted">
+                  <th class="py-3 pr-4">Week</th>
+                  <th class="py-3 pr-4">Focus</th>
+                  <th class="py-3 pr-4">What you will finish with</th>
+                  <th class="py-3 text-right">Open</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-clarte-dark/30">
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">1</td><td class="py-3.5 pr-4">Understanding your attention</td><td class="py-3.5 pr-4 text-clarte-muted">A starting record, two behaviour patterns and one area to work on.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(1)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">2</td><td class="py-3.5 pr-4">Why you reach for stimulation</td><td class="py-3.5 pr-4 text-clarte-muted">A clearer picture of one switching pattern and a plan to test.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(2)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">3</td><td class="py-3.5 pr-4">Developing reading endurance</td><td class="py-3.5 pr-4 text-clarte-muted">A realistic reading block and a repeatable way to return after lapses.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(3)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">4</td><td class="py-3.5 pr-4">Engaging with what you read</td><td class="py-3.5 pr-4 text-clarte-muted">One active-reading technique that suits your material.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(4)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">5</td><td class="py-3.5 pr-4">Managing impulses and transitions</td><td class="py-3.5 pr-4 text-clarte-muted">One small routine for a recurring everyday transition.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(5)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">6</td><td class="py-3.5 pr-4">Consolidation and your personal protocol</td><td class="py-3.5 pr-4 text-clarte-muted">A closing review and a Personal Attention Plan.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(6)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+              </tbody>
+            </table>
           </div>
+        </div>
+
+        <!-- IMPORTANT NOTE -->
+        <div class="neu-inset p-7 sm:p-9">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Important note</p>
+          <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+            Acadicia Attention Programme is an educational programme, not a clinical assessment or treatment. It does not diagnose or treat ADHD or any other condition. Your records are personal observations, not validated clinical measurements. If attention difficulties are seriously affecting your life, consider seeking appropriate professional advice.
+          </p>
         </div>
 
       </div>
     </section>
 
-    <!-- 2. PROGRAMME (W1–W6) -->
-    <section id="view-programme" class="page-view" aria-label="Programme">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+    <!-- ========================================================= -->
+    <!-- 2. WEEKS 1–6 WORKBOOK                                      -->
+    <!-- ========================================================= -->
+    <section id="view-programme" class="page-view" aria-label="Weeks 1 to 6 Workbook">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
 
-        <div class="neu-card p-8 sm:p-12">
-          <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">The Programme · Six Weeks</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">
-              A practical programme for understanding and developing your attention.
-            </h1>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              One progression. Six weeks. Each week builds on the last. Select a week below to inspect its focus, practical activities and weekly outcome.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-6 gap-2.5 sm:gap-3" role="tablist" aria-label="Curriculum Weeks">
-          <button type="button" onclick="selectWeek(1)" id="wt-1" class="neu-btn active py-3 text-xs font-semibold tabular-nums">W1</button>
-          <button type="button" onclick="selectWeek(2)" id="wt-2" class="neu-btn py-3 text-xs font-semibold tabular-nums">W2</button>
-          <button type="button" onclick="selectWeek(3)" id="wt-3" class="neu-btn py-3 text-xs font-semibold tabular-nums">W3</button>
-          <button type="button" onclick="selectWeek(4)" id="wt-4" class="neu-btn py-3 text-xs font-semibold tabular-nums">W4</button>
-          <button type="button" onclick="selectWeek(5)" id="wt-5" class="neu-btn py-3 text-xs font-semibold tabular-nums">W5</button>
-          <button type="button" onclick="selectWeek(6)" id="wt-6" class="neu-btn py-3 text-xs font-semibold tabular-nums">W6</button>
-        </div>
-
-        <div id="week-panel" class="neu-card p-8 sm:p-12"></div>
-
-        <div class="space-y-4">
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">What you will work towards &amp; what is included</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-4 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <ul class="space-y-1.5 list-disc list-inside">
-                  <li>Recognising when your attention has moved away from the task you intended to do.</li>
-                  <li>Distinguishing internal distractions from external distractions.</li>
-                  <li>Identifying situations that tend to trigger checking or task-switching.</li>
-                  <li>Practising a calm return to a task after noticing an attention lapse.</li>
-                  <li>Preparing realistic responses to predictable cues and urges.</li>
-                  <li>Staying engaged with a chosen text for manageable periods.</li>
-                  <li>Checking your understanding and creating a realistic personal plan.</li>
-                </ul>
-                <ul class="space-y-1.5 list-disc list-inside">
-                  <li>Six weeks of guided programme content and short lessons.</li>
-                  <li>Structured attention, active-reading exercises and personal records.</li>
-                  <li>A final review of your Week 1 and Week 6 observations and Personal Attention Plan.</li>
-                </ul>
-              </div>
+        <div class="neu-card p-8 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div class="prose-measure">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Participant Workbook</p>
+              <h1 class="font-serif text-4xl text-clarte-ink">Weeks 1–6</h1>
             </div>
+            <span id="save-status" class="text-xs text-clarte-muted">Auto-saved locally</span>
           </div>
 
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">Time commitment &amp; what you need</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>The workload varies by week. Week 1 includes short lessons, observation activities, three 15-minute baseline reading sessions spread over 3–5 days and one separate 10-minute practice. Later weeks combine short lessons with a central weekly practice.</p>
-                <p><span class="ph">[CONFIRM BEFORE PUBLISHING: Insert a realistic estimate of the total weekly time commitment.]</span></p>
-                <p>A phone, tablet or computer with internet access, a notebook or digital record, and suitable reading material.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-xl text-clarte-ink">How the programme is delivered</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>Delivered through a digital learning space designed for mobile phones and computers, organised around six weekly milestones.</p>
-                <p><span class="ph">[CONFIRM BEFORE PUBLISHING: Release schedule, access period and support details.]</span></p>
-              </div>
-            </div>
+          <div class="grid grid-cols-6 gap-2.5 sm:gap-3" role="tablist" aria-label="Curriculum Weeks">
+            <button type="button" onclick="selectWeek(1)" id="wt-1" class="neu-btn active py-3 text-xs font-semibold tabular-nums">W1</button>
+            <button type="button" onclick="selectWeek(2)" id="wt-2" class="neu-btn py-3 text-xs font-semibold tabular-nums">W2</button>
+            <button type="button" onclick="selectWeek(3)" id="wt-3" class="neu-btn py-3 text-xs font-semibold tabular-nums">W3</button>
+            <button type="button" onclick="selectWeek(4)" id="wt-4" class="neu-btn py-3 text-xs font-semibold tabular-nums">W4</button>
+            <button type="button" onclick="selectWeek(5)" id="wt-5" class="neu-btn py-3 text-xs font-semibold tabular-nums">W5</button>
+            <button type="button" onclick="selectWeek(6)" id="wt-6" class="neu-btn py-3 text-xs font-semibold tabular-nums">W6</button>
           </div>
         </div>
 
-        <div class="neu-inset p-6 flex items-center justify-between flex-wrap gap-4">
-          <p class="text-sm text-clarte-muted">Have a practical question about dates, access or refunds?</p>
-          <button type="button" onclick="navigate('faq')" class="neu-btn px-5 py-2.5 text-xs uppercase tracking-wider font-medium">Read the FAQ</button>
-        </div>
+        <div id="week-panel" class="space-y-6"></div>
 
       </div>
     </section>
 
-    <!-- 3. METHOD -->
+    <!-- ========================================================= -->
+    <!-- 3. METHOD & MILESTONES                                    -->
+    <!-- ========================================================= -->
     <section id="view-method" class="page-view" aria-label="Method">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
 
@@ -484,129 +424,54 @@
               Understand. Observe. Practise. Reflect. Measure.
             </h1>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              Clarté Attention Project connects explanations with practical activities. You learn an idea, look for it in your own experience, test a relevant practice and review what happened.
+              The five-step sequence describes the overall learning philosophy. Each week implements it through Learn → Practise → Review → Adjust → Practise again.
             </p>
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
-            <h2 class="font-serif text-xl text-clarte-ink mb-2">Understand</h2>
-            <p class="text-xs text-clarte-muted leading-relaxed">Learn the relevant idea about attention, behaviour or learning before trying to apply it.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
-            <h2 class="font-serif text-xl text-clarte-ink mb-2">Observe</h2>
-            <p class="text-xs text-clarte-muted leading-relaxed">Notice what happens in your ordinary experience without rushing to judge yourself.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
-            <h2 class="font-serif text-xl text-clarte-ink mb-2">Practise</h2>
-            <p class="text-xs text-clarte-muted leading-relaxed">Complete an activity connected to the lesson, such as reading, recognising a cue or recalling ideas.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
-            <h2 class="font-serif text-xl text-clarte-ink mb-2">Reflect</h2>
-            <p class="text-xs text-clarte-muted leading-relaxed">Consider what happened, what may have influenced it and what you learned.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
-            <h2 class="font-serif text-xl text-clarte-ink mb-2">Measure</h2>
-            <p class="text-xs text-clarte-muted leading-relaxed">Record personal observations—completion, lapses, recovery and recall—not clinical scores.</p>
-          </div>
+          <div class="neu-card p-6"><span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span><h2 class="font-serif text-xl text-clarte-ink mb-2">Understand</h2><p class="text-xs text-clarte-muted leading-relaxed">Learn the idea behind the week's skill.</p></div>
+          <div class="neu-card p-6"><span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span><h2 class="font-serif text-xl text-clarte-ink mb-2">Observe</h2><p class="text-xs text-clarte-muted leading-relaxed">Notice how it appears in your own life.</p></div>
+          <div class="neu-card p-6"><span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span><h2 class="font-serif text-xl text-clarte-ink mb-2">Practise</h2><p class="text-xs text-clarte-muted leading-relaxed">Try one small, clearly defined activity.</p></div>
+          <div class="neu-card p-6"><span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span><h2 class="font-serif text-xl text-clarte-ink mb-2">Reflect</h2><p class="text-xs text-clarte-muted leading-relaxed">Consider what happened and what influenced it.</p></div>
+          <div class="neu-card p-6"><span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span><h2 class="font-serif text-xl text-clarte-ink mb-2">Measure</h2><p class="text-xs text-clarte-muted leading-relaxed">Make a brief record to decide what to keep or adjust.</p></div>
         </div>
 
         <div class="space-y-4">
           <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Learning Experience</p>
-            <h2 class="font-serif text-3xl text-clarte-ink">The six milestones</h2>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Six Milestones</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">What you are working towards</h2>
           </div>
 
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">01 · Awareness — Establish your starting point</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Complete starting observations and baseline reading sessions, identify two cue → behaviour → consequence patterns and draft an initial If–Then response.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">02 · Recognition — Understand your patterns</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Explore the pull of stimulation and switching, notice an urge in an ordinary learning situation, complete a short period without optional input and test your If–Then response.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">03 · Deliberate Return — Practise coming back</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Practise noticing drift and returning calmly to your chosen reading or learning task across guided sessions.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">04 · Active Reading — Move past passive exposure</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Use questioning, brief summaries and recall to test comprehension rather than relying on familiarity.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">05 · Consolidation — Adapt to real constraints</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Adjust routines for fatigue, competing demands and imperfect environments without abandoning practice.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-row px-6 py-1" data-open="false">
-            <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-              <span class="font-serif text-lg text-clarte-ink">06 · Continuity — Build your Personal Attention Plan</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Compare Week 1 and Week 6 observations and set a sustainable post-programme cadence.</p>
-            </div>
-          </div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">1 · Awareness</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Understand attention and create an honest starting record.</p></div></div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">2 · Recognition</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Recognise cues, urges and the immediate outcomes of switching.</p></div></div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">3 · Endurance</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Choose a realistic reading block and practise returning after lapses.</p></div></div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">4 · Active Engagement</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Work with meaning, comprehension and recall while reading.</p></div></div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">5 · Application</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Use a deliberate response in one recurring everyday transition.</p></div></div>
+          <div class="acc-item neu-row px-6 py-1" data-open="false"><button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false"><span class="font-serif text-lg text-clarte-ink">6 · Independence</span><span class="accordion-caret text-clarte-muted text-xs">▾</span></button><div class="accordion-content"><p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">Review your records and create a personal plan you can continue using.</p></div></div>
         </div>
 
       </div>
     </section>
 
-    <!-- 4. PRACTICE (FREE EXERCISE & DIAL TIMER) -->
-    <section id="view-practice" class="page-view" aria-label="Practice">
+    <!-- ========================================================= -->
+    <!-- 4. TIMER & PERSONAL ATTENTION PLAN                        -->
+    <!-- ========================================================= -->
+    <section id="view-practice" class="page-view" aria-label="Timer and Personal Plan">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
-        <div class="neu-card p-8 sm:p-12">
+        <div class="neu-card p-8 sm:p-12 flex flex-col items-center text-center space-y-7">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Free Exercise</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">
-              A short reading and return exercise.
-            </h1>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              Before deciding whether to join, test the kind of work this programme involves. Choose five or ten minutes, pick a short passage from a book, article or essay, and notice what happens when your attention moves.
-            </p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Practice Timer</p>
+            <h1 class="font-serif text-4xl text-clarte-ink mb-2">Reading &amp; observation blocks</h1>
+            <p class="text-sm text-clarte-muted">Do not restart the timer for baseline lapses. Tally internal (I) and external (E) lapses only when noticed.</p>
           </div>
-        </div>
 
-        <div class="neu-card p-8 sm:p-12 flex flex-col items-center text-center space-y-8">
-          <div class="flex items-center gap-3" role="group" aria-label="Session Duration">
-            <button type="button" id="dur-5" onclick="setDuration(5)" class="neu-btn active px-5 py-2.5 text-xs font-semibold tracking-wider uppercase tabular-nums">5 MIN</button>
-            <button type="button" id="dur-10" onclick="setDuration(10)" class="neu-btn px-5 py-2.5 text-xs font-semibold tracking-wider uppercase tabular-nums">10 MIN</button>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="setTimerMins(5)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">5 MIN</button>
+            <button type="button" onclick="setTimerMins(10)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">10 MIN</button>
+            <button type="button" onclick="setTimerMins(15)" class="neu-btn active px-4 py-2 text-xs font-semibold tabular-nums">15 MIN</button>
+            <button type="button" onclick="setTimerMins(20)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">20 MIN</button>
           </div>
 
           <div class="dial-outer">
@@ -616,111 +481,87 @@
                 <circle id="dial-ring" class="dial-progress" cx="90" cy="90" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" />
               </svg>
               <div class="relative z-10 text-center">
-                <div id="timer-display" class="font-serif text-4xl text-clarte-ink tabular-nums">05:00</div>
-                <div id="timer-state" class="text-[10px] tracking-[0.2em] uppercase text-clarte-muted mt-1">Ready</div>
+                <div id="timer-display" class="font-serif text-4xl text-clarte-ink tabular-nums">15:00</div>
+                <div id="timer-status" class="text-[10px] tracking-[0.2em] uppercase text-clarte-muted mt-1">Ready</div>
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3">
-            <button type="button" id="timer-toggle" onclick="toggleTimer()" class="neu-btn-dark px-7 py-3 text-sm font-medium">Start session</button>
-            <button type="button" onclick="logDrift()" class="neu-btn px-5 py-3 text-sm font-medium">Noticed drift</button>
+            <button type="button" id="timer-start-btn" onclick="toggleTimer()" class="neu-btn-dark px-7 py-3 text-sm font-medium">Start</button>
+            <button type="button" onclick="addLapse('I')" class="neu-btn px-5 py-3 text-sm font-medium">+ Internal (I)</button>
+            <button type="button" onclick="addLapse('E')" class="neu-btn px-5 py-3 text-sm font-medium">+ External (E)</button>
             <button type="button" onclick="resetTimer()" class="neu-btn px-5 py-3 text-sm font-medium">Reset</button>
           </div>
 
-          <p id="drift-log" class="text-xs text-clarte-muted tabular-nums">Lapses noticed this session: 0</p>
+          <div class="neu-inset px-6 py-3.5 text-xs text-clarte-ink tabular-nums flex flex-wrap gap-6">
+            <span>Internal lapses (I): <strong id="count-i">0</strong></span>
+            <span>External lapses (E): <strong id="count-e">0</strong></span>
+          </div>
         </div>
 
-        <div class="neu-card p-8 sm:p-10 space-y-4">
+        <!-- PERSONAL ATTENTION PLAN -->
+        <div class="neu-card p-8 sm:p-12 space-y-6">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Post-session reflection</p>
-            <h2 class="font-serif text-2xl text-clarte-ink">What moved your attention?</h2>
-          </div>
-          <textarea id="reflection-note" rows="4" placeholder="Note what you read, when your attention shifted, and what made returning easier or harder..." class="neu-input"></textarea>
-          <div class="flex flex-wrap items-center gap-4">
-            <button type="button" onclick="saveReflection()" class="neu-btn px-6 py-2.5 text-sm font-medium">Save locally</button>
-            <span id="reflection-status" class="text-xs text-clarte-muted"></span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 5. JOIN -->
-    <section id="view-join" class="page-view" aria-label="Join">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
-
-        <div class="neu-card p-8 sm:p-12">
-          <div class="prose-measure space-y-5">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Enrolment</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink">Join Clarté Attention Project</h1>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Your Personal Attention Plan</p>
+            <h2 class="font-serif text-3xl text-clarte-ink mb-2">Keep this somewhere you can revisit</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Short enough to use on ordinary days, not an idealised routine that only works on perfect ones.
             </p>
-            <div class="neu-inset p-5 text-sm text-clarte-ink space-y-1.5">
-              <p><strong class="font-medium">Cohort &amp; Pricing:</strong> <span class="ph">[CONFIRM BEFORE PUBLISHING: Price, currency, start date, access period and checkout link.]</span></p>
-              <p class="text-xs text-clarte-muted">Educational scope: not medical diagnosis, treatment or a guarantee of outcomes.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="plan-block" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Realistic reading or focused-work block</label>
+              <input id="plan-block" type="text" placeholder="Duration · typical time/place" class="neu-input" oninput="savePlan()" />
             </div>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button type="button" onclick="openJoinModal()" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Proceed to enrolment details</button>
-              <button type="button" onclick="navigate('faq')" class="neu-btn px-6 py-3.5 text-sm font-medium">Read FAQ first</button>
+            <div>
+              <label for="plan-low" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Smaller version for tired days</label>
+              <input id="plan-low" type="text" placeholder="e.g. 5–10 min or deliberate rest" class="neu-input" oninput="savePlan()" />
             </div>
+            <div>
+              <label for="plan-env" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Helpful environmental condition</label>
+              <input id="plan-env" type="text" placeholder="One realistic adjustment" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-ifthen" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">If–Then plan / transition routine</label>
+              <input id="plan-ifthen" type="text" placeholder="If ___, then ___" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-return" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Return after a lapse</label>
+              <input id="plan-return" type="text" placeholder="How you re-enter the text" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-review" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Cognitive-engagement habit &amp; review date</label>
+              <input id="plan-review" type="text" placeholder="Prompt/recall · I will review this on:" class="neu-input" oninput="savePlan()" />
+            </div>
+          </div>
+
+          <div class="neu-inset p-6 space-y-2 text-sm text-clarte-muted leading-relaxed prose-measure">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-ink font-semibold">A practical return sequence</p>
+            <p>1. Notice that attention has moved without criticising yourself. 2. Find your place (reread the last sentence or paragraph that still makes sense). 3. Decide what is appropriate: continue, take a short break, address a practical need or stop for now. 4. Return when it makes sense.</p>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="view-about" class="page-view" aria-label="About">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14">
-        <div class="neu-card p-8 sm:p-12 space-y-4 prose-measure">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">About Clarté</p>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink">Deliberate education, honestly framed.</h1>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-            Clarté is an independent educational brand creating structured programmes for human capabilities. Clarté Attention Project is our first programme, focused on sustained attention, observation and active reading.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="view-faq" class="page-view" aria-label="FAQ">
+    <!-- ========================================================= -->
+    <!-- 5. PROGRESS RECORD TRACKER                                -->
+    <!-- ========================================================= -->
+    <section id="view-tracker" class="page-view" aria-label="Progress Record">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
 
-        <div class="neu-card p-8 sm:p-12">
+        <div class="neu-card p-8 sm:p-10 space-y-6">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Questions</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-6">Frequently asked questions</h1>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Your Progress Record</p>
+            <h1 class="font-serif text-4xl text-clarte-ink mb-2">Six milestones</h1>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Mark a milestone when you have attempted its central practice and written a short review. This tracker records participation and evidence of practice; it is not a grade or proof of improvement.
+            </p>
           </div>
 
-          <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="FAQ Categories">
-            <button type="button" data-faq-cat="all" onclick="filterFaq('all')" class="neu-btn active px-4 py-2 text-xs uppercase tracking-wider font-medium">All</button>
-            <button type="button" data-faq-cat="scope" onclick="filterFaq('scope')" class="neu-btn px-4 py-2 text-xs uppercase tracking-wider font-medium">Scope</button>
-            <button type="button" data-faq-cat="format" onclick="filterFaq('format')" class="neu-btn px-4 py-2 text-xs uppercase tracking-wider font-medium">Format</button>
-          </div>
-
-          <div class="space-y-4" id="faq-list">
-            <div class="acc-item neu-row px-6 py-1" data-cat="scope" data-open="false">
-              <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-                <span class="font-serif text-lg text-clarte-ink">Is this medical advice or ADHD treatment?</span>
-                <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">No. It is an educational programme and does not replace clinical assessment, diagnosis or medical care.</p>
-              </div>
-            </div>
-
-            <div class="acc-item neu-row px-6 py-1" data-cat="format" data-open="false">
-              <button type="button" onclick="toggleAcc(this)" class="w-full py-4 flex items-center justify-between gap-4 text-left" aria-expanded="false">
-                <span class="font-serif text-lg text-clarte-ink">Do I need to delete social media or buy special apps?</span>
-                <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-              </button>
-              <div class="accordion-content">
-                <p class="pb-5 text-sm text-clarte-muted leading-relaxed prose-measure">No. You only need a way to read, a place to keep personal notes and a willingness to observe your habits honestly.</p>
-              </div>
-            </div>
-          </div>
+          <div id="tracker-rows" class="space-y-4"></div>
         </div>
 
       </div>
@@ -732,14 +573,15 @@
   <footer class="px-4 sm:px-6 pb-8">
     <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-clarte-muted">
       <div>
-        <p class="font-serif text-lg tracking-[0.2em] uppercase text-clarte-ink">CLARTÉ</p>
-        <p class="mt-1">Attention Project · Six-week guided programme</p>
+        <p class="font-serif text-lg tracking-[0.2em] uppercase text-clarte-ink">ACADICIA ATTENTION PROGRAMME</p>
+        <p class="mt-1">Understand · Observe · Practise · Reflect · Measure</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="navigate('home')" class="neu-btn px-4 py-2">Home</button>
-        <button type="button" onclick="navigate('programme')" class="neu-btn px-4 py-2">Programme</button>
-        <button type="button" onclick="navigate('practice')" class="neu-btn px-4 py-2">Practice</button>
-        <button type="button" onclick="navigate('join')" class="neu-btn px-4 py-2">Join</button>
+        <button type="button" onclick="navigate('home')" class="neu-btn px-4 py-2">Overview</button>
+        <button type="button" onclick="navigate('programme')" class="neu-btn px-4 py-2">Weeks 1–6</button>
+        <button type="button" onclick="navigate('method')" class="neu-btn px-4 py-2">Method</button>
+        <button type="button" onclick="navigate('practice')" class="neu-btn px-4 py-2">Timer &amp; Plan</button>
+        <button type="button" onclick="navigate('tracker')" class="neu-btn px-4 py-2">Tracker</button>
       </div>
     </div>
   </footer>
@@ -747,38 +589,183 @@
   <!-- MOBILE BOTTOM NAV -->
   <nav class="lg:hidden fixed bottom-3 inset-x-4 z-40 neu-nav px-2 py-2 flex items-center justify-around text-[11px] font-medium" aria-label="Mobile navigation">
     <button type="button" data-bnav="home" onclick="navigate('home')" class="bnav-btn active px-3 py-2">Home</button>
-    <button type="button" data-bnav="programme" onclick="navigate('programme')" class="bnav-btn px-3 py-2">Program</button>
+    <button type="button" data-bnav="programme" onclick="navigate('programme')" class="bnav-btn px-3 py-2">Weeks</button>
     <button type="button" data-bnav="method" onclick="navigate('method')" class="bnav-btn px-3 py-2">Method</button>
-    <button type="button" data-bnav="practice" onclick="navigate('practice')" class="bnav-btn px-3 py-2">Practice</button>
-    <button type="button" data-bnav="join" onclick="navigate('join')" class="bnav-btn px-3 py-2">Join</button>
+    <button type="button" data-bnav="practice" onclick="navigate('practice')" class="bnav-btn px-3 py-2">Timer</button>
+    <button type="button" data-bnav="tracker" onclick="navigate('tracker')" class="bnav-btn px-3 py-2">Track</button>
   </nav>
 
-  <!-- JOIN MODAL -->
-  <div id="join-modal" class="hidden fixed inset-0 z-50 bg-clarte-ink/35 backdrop-blur-[2px] items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
-    <div class="neu-card max-w-md w-full p-7 sm:p-8 space-y-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium">Enrolment Checklist</p>
-          <h2 id="join-modal-title" class="font-serif text-2xl text-clarte-ink mt-1">Before you publish</h2>
-        </div>
-        <button type="button" onclick="closeJoinModal()" class="neu-btn px-3.5 py-1.5 text-xs">Close</button>
-      </div>
-      <p class="text-sm text-clarte-muted leading-relaxed">
-        Connect your checkout provider and replace the <span class="ph">[CONFIRM BEFORE PUBLISHING]</span> placeholders with live cohort dates, price, currency and refund terms.
-      </p>
-      <button type="button" onclick="closeJoinModal()" class="neu-btn-dark w-full py-3 text-sm font-medium">Understood</button>
-    </div>
-  </div>
-
   <script>
-    const WEEKS = {
-      1: { title: 'Baseline & Awareness', focus: 'Establish your starting point without judging lapses.', activity: 'Three 15-minute baseline reading sessions, one 10-minute practice and two cue–behaviour–consequence notes.', outcome: 'A clear record of how your attention behaves under ordinary conditions.' },
-      2: { title: 'Cues, Urges & Switching', focus: 'Recognise internal and external triggers that pull you away.', activity: 'Notice urges during reading and draft an initial If–Then response.', outcome: 'Greater lead time between an urge appearing and acting on it.' },
-      3: { title: 'Deliberate Return', focus: 'Make returning to the task your primary skill.', activity: 'Guided reading sessions with calm re-entry after each noticed lapse.', outcome: 'Less frustration when attention drifts.' },
-      4: { title: 'Active Reading', focus: 'Move from scanning words to checking meaning.', activity: 'Short questioning, summary and recall checks after reading blocks.', outcome: 'Stronger retention of what you actually read.' },
-      5: { title: 'Friction & Continuity', focus: 'Keep practising when energy or schedules are imperfect.', activity: 'Adapt session length and timing without dropping the habit.', outcome: 'Resilience across normal weeks.' },
-      6: { title: 'Review & Personal Plan', focus: 'Compare Week 1 with Week 6 and set your next cadence.', activity: 'Final observation review and Personal Attention Plan draft.', outcome: 'A realistic plan you can sustain after the programme.' }
-    };
+    const STORAGE_KEY = 'acadicia_attention_guide_v1';
+
+    const WEEKS = [
+      {
+        week: 1,
+        milestone: 'Milestone 1 · Awareness',
+        title: 'Understanding Your Attention',
+        outcome: 'Create an honest starting picture of your attention, notice a few patterns and choose one area to work on.',
+        practice: 'Complete three 15-minute baseline reading sessions over 3–5 days, plus one separate 10-minute practice. Keep baseline records unedited for Week 6.',
+        modules: [
+          { title: '1. Understanding attention (10–12 min)', body: 'Sustained attention is staying engaged with relevant information over time—not never wandering.', prompt: 'Activity, shift noticed (Yes/No/Unsure), return response, interest (Monitoring/Persistence/Recovery):' },
+          { title: '2. Notice your attention patterns (12–15 min + 24h)', body: 'Map situation/cue → behaviour → immediate consequence across ordinary reading or study.', prompt: 'Cue → Behaviour → Consequence & category:' },
+          { title: '3. Establish your baseline (3 × 15 min)', body: 'Three unfamiliar passages of similar length/difficulty. Rate alertness (1–5), tally I/E lapses, recall main idea + 2 points (0–3). Do not restart timer.', prompt: 'Sessions 1–3 notes & unusual conditions:' },
+          { title: '4. Understand your habits (10–12 min)', body: 'Identify two recurring loops and draft one realistic If–Then plan.', prompt: 'Loop 1, Loop 2, If–Then plan & realism (1–5):' },
+          { title: '5. Your first attention practice (10 min)', body: 'Read for 10 minutes without tallying lapses; write one informal sentence afterwards.', prompt: 'Completed, adjustment, return response, one-sentence reflection:' },
+          { title: '6. Your Week 1 attention report (8–10 min)', body: 'Review records separately without combining into one score.', prompt: 'Sessions completed, one pattern, one cue, Week 2 priority:' }
+        ],
+        checkpoint: [
+          'Completed or honestly recorded three 15-minute baseline sessions across 3–5 days.',
+          'Used unfamiliar passages of broadly similar length and difficulty.',
+          'Used consistent I/E definitions and did not restart the timer.',
+          'Identified two behaviour loops and drafted one realistic If–Then plan.',
+          'Completed the 10-minute practice and Week 1 report.',
+          'Kept original baseline records for Week 6.'
+        ]
+      },
+      {
+        week: 2,
+        milestone: 'Milestone 2 · Recognition',
+        title: 'Why You Reach for Stimulation',
+        outcome: 'Understand one situation in which you switch towards a more immediately stimulating activity, identify what it provides, and test one different response.',
+        practice: 'Observe an urge to switch, complete a five-minute low-input observation in a safe moment, and test your If–Then plan once.',
+        modules: [
+          { title: '1. Why we seek stimulation (8–10 min)', body: 'Notice novelty, relief or friction before switching.', prompt: 'Activity, alternative, trigger & possible reason:' },
+          { title: '2. The reward behind the behaviour (8–10 min)', body: 'Map immediate and later consequences without reducing everything to one label.', prompt: 'Cue → Behaviour → Immediate/later consequence:' },
+          { title: '3. Recognise the urge to switch (6–8 min)', body: 'Notice urges before, during or after acting; decide deliberately.', prompt: 'Noticed, when, prompt & choice:' },
+          { title: '4. Five minutes without optional input', body: 'Short observation in a safe moment—not a detox or neurological reset.', prompt: 'Completed, what I noticed, one observation:' },
+          { title: '5. Practise a different response (8–10 min)', body: 'Test and review your If–Then plan in an ordinary situation.', prompt: 'Plan tested, result, Keep/Adjust/Replace:' },
+          { title: '6. Your Week 2 behaviour report (5–7 min)', body: 'Choose one adjustment to carry into Week 3.', prompt: 'Recurring situation, cue, outcome, plan, adjustment, clarity (1–5):' }
+        ],
+        checkpoint: [
+          'Observed an ordinary moment of switching.',
+          'Identified a possible cue and immediate consequence.',
+          'Practised noticing an urge.',
+          'Completed the five-minute low-input observation if suitable.',
+          'Tested and reviewed one If–Then plan.',
+          'Completed the Week 2 report and chose one adjustment.'
+        ]
+      },
+      {
+        week: 3,
+        milestone: 'Milestone 3 · Endurance',
+        title: 'Developing Reading Endurance',
+        outcome: 'Choose a manageable reading duration, practise staying with the text when stimulation drops, and learn a calm way to return after a lapse.',
+        practice: 'Complete two or three progressive reading sessions at your chosen duration with calm re-entry.',
+        modules: [
+          { title: '1. What reading endurance involves', body: 'Separate monitoring, persistence and recovery.', prompt: 'Chosen reading activity, difficult moment & factor:' },
+          { title: '2. Set a realistic reading block', body: 'Pick a sustainable duration plus a smaller version for tired days.', prompt: 'Planned duration, windows & smaller version:' },
+          { title: '3. Stay with the text when stimulation drops', body: 'Try staying to the end of a paragraph/page when appropriate, not ignoring fatigue.', prompt: 'Extension attempted & decision:' },
+          { title: '4. Return after a lapse', body: 'Re-enter calmly without inspecting every thought.', prompt: 'What helped / made returning harder:' },
+          { title: '5. Progressive reading practice (2–3 sessions)', body: 'Read at a comfortable pace; write one sentence per session.', prompt: 'Sessions 1–3 notes:' },
+          { title: '6. Your Week 3 endurance report', body: 'Select a workable duration for Week 4.', prompt: 'Sessions attempted, workable duration, adjustment:' }
+        ],
+        checkpoint: [
+          'Chose a realistic reading duration.',
+          'Scheduled windows and a smaller version for difficult days.',
+          'Practised staying to a natural boundary without ignoring fatigue.',
+          'Practised returning after a lapse without tallying every lapse.',
+          'Attempted two or three progressive sessions.',
+          'Completed the Week 3 endurance report.'
+        ]
+      },
+      {
+        week: 4,
+        milestone: 'Milestone 4 · Active Engagement',
+        title: 'Engaging With What You Read',
+        outcome: 'Move beyond staying with a text; notice when meaning becomes unclear and use one light technique to work with ideas.',
+        practice: 'Complete two or three active-reading sessions using one prompt or targeted repair and brief recall.',
+        modules: [
+          { title: '1. Passive reading and the fluency illusion', body: 'Familiarity is not the same as comprehension.', prompt: 'Paragraph summary & observation:' },
+          { title: '2. Notice when meaning breaks down', body: 'Reread a key sentence, note a question or clarify a term.', prompt: 'Breakdown cause & chosen response:' },
+          { title: '3. Self-explanation or summarisation', body: 'Pick one lightweight prompt suited to nonfiction or fiction.', prompt: 'Prompt & fit (1–5):' },
+          { title: '4. Retrieve without looking back', body: 'Recall 1–3 points briefly, then check the text.', prompt: 'Recalled vs. missed/corrected:' },
+          { title: '5. Active reading practice (2–3 sessions)', body: 'Keep it light—do not annotate every page.', prompt: 'Sessions & technique to keep:' },
+          { title: '6. Your Week 4 engagement report', body: 'Decide what to keep, simplify or drop.', prompt: 'Most useful, simplify/drop, carry forward:' }
+        ],
+        checkpoint: [
+          'Explained a short paragraph in your own words.',
+          'Practised noticing unclear meaning and chose a targeted response.',
+          'Selected one self-explanation or summarisation prompt.',
+          'Tried retrieving ideas without looking back.',
+          'Attempted two or three active-reading sessions.',
+          'Completed the Week 4 engagement report.'
+        ]
+      },
+      {
+        week: 5,
+        milestone: 'Milestone 5 · Application',
+        title: 'Managing Impulses and Everyday Transitions',
+        outcome: 'Take what you have practised during reading into one recurring moment in everyday life, and test a small transition routine.',
+        practice: 'Test your transition routine across 3–5 ordinary days, recording when the transition does not occur.',
+        modules: [
+          { title: '1. Why transitions invite automatic behaviour', body: 'Pick one concrete transition, not all of them.', prompt: 'Chosen transition & cue:' },
+          { title: '2. Work with fatigue and ordinary limits', body: 'Define a low-energy version of the transition.', prompt: 'Typical energy & low-energy response:' },
+          { title: '3. Practise the deliberate pause', body: 'Create a brief gap before choosing.', prompt: 'Pause attempted & feeling:' },
+          { title: '4. Design one simple transition routine', body: 'Link an If–Then plan to an early observable cue.', prompt: 'If–Then routine & realism (1–5):' },
+          { title: '5. Everyday transition practice (3–5 days)', body: 'Record occurrence, plan/pause and one line per day.', prompt: 'Days 1–5 log:' },
+          { title: '6. Your Week 5 everyday life report', body: 'Decide whether to Keep, Adjust or Replace.', prompt: 'What helped, got in the way, decision:' }
+        ],
+        checkpoint: [
+          'Chose one specific recurring transition.',
+          'Created a realistic low-energy response.',
+          'Practised a brief pause when an urge arose.',
+          'Drafted an If–Then transition routine.',
+          'Tested across 3–5 ordinary days.',
+          'Completed the Week 5 report.'
+        ]
+      },
+      {
+        week: 6,
+        milestone: 'Milestone 6 · Independence',
+        title: 'Consolidation and Your Personal Attention Plan',
+        outcome: 'Repeat the Week 1 baseline procedure as closely as practical, review what you learned without overstating results, and create a plan you can continue using.',
+        practice: 'Complete three 15-minute closing sessions with comparable unfamiliar passages, compare separately with Week 1, and complete your Personal Attention Plan.',
+        modules: [
+          { title: '1. Prepare your closing comparison', body: 'Locate Week 1 records and pick three comparable unfamiliar passages.', prompt: 'Records located & condition differences:' },
+          { title: '2. Complete your Week 6 assessment', body: 'Same I/E definitions, alertness (1–5), recall (0–3) and timer rules.', prompt: 'Sessions 1–3 notes:' },
+          { title: '3. Review Week 1 and Week 6', body: 'Compare measures separately; note what you cannot conclude.', prompt: 'Differences, similarities, reasonable/unreasonable conclusions:' },
+          { title: '4. Decide what to keep', body: 'Sort strategies into KEEP, OPTIONAL and DROP FOR NOW.', prompt: 'KEEP / OPTIONAL / DROP FOR NOW:' },
+          { title: '5. Build your Personal Attention Plan', body: 'Transfer your final plan to the Timer & Plan tab.', prompt: 'Draft summary:' },
+          { title: '6. Closing reflection and next steps', body: 'Name one realistic action for the next seven days.', prompt: 'Most useful lesson & next 7-day action:' }
+        ],
+        checkpoint: [
+          'Located and preserved original Week 1 records.',
+          'Selected three comparable unfamiliar passages.',
+          'Repeated three 15-minute sessions consistently.',
+          'Compared measures separately.',
+          'Recorded what changed, what stayed similar and what cannot be concluded.',
+          'Sorted strategies and completed Personal Attention Plan.'
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let currentWeek = 1;
+
+    function defaultState() {
+      return {
+        notes: {},
+        checks: {},
+        tracker: Array.from({ length: 6 }, () => ({ started: false, attempted: false, reviewed: false })),
+        plan: { block: '', low: '', env: '', ifthen: '', returnNote: '', review: '' }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = 'Saved locally';
+    }
 
     function navigate(view) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
@@ -797,19 +784,73 @@
         btn.classList.toggle('active', btn.dataset.bnav === view);
       });
 
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.add('hidden');
-      const toggle = document.getElementById('mobile-toggle');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-toggle');
-      const isHidden = menu.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
+    function openWeek(week) {
+      navigate('programme');
+      selectWeek(week);
+    }
+
+    function selectWeek(week) {
+      currentWeek = week;
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('wt-' + i).classList.toggle('active', i === week);
+      }
+      renderWeek(week);
+    }
+
+    function renderWeek(week) {
+      const w = WEEKS[week - 1];
+      const panel = document.getElementById('week-panel');
+
+      const modsHtml = w.modules.map((m, idx) => {
+        const key = `w${week}_m${idx}`;
+        const val = state.notes[key] || '';
+        return `
+          <div class="acc-item neu-row px-6 py-1" data-open="${idx === 0 ? 'true' : 'false'}">
+            <button type="button" onclick="toggleAcc(this)" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="w-full py-4 flex items-center justify-between gap-4 text-left">
+              <span class="font-serif text-lg sm:text-xl text-clarte-ink">${m.title}</span>
+              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
+            </button>
+            <div class="accordion-content">
+              <div class="pb-6 space-y-3 prose-measure">
+                <p class="text-sm text-clarte-muted leading-relaxed">${m.body}</p>
+                <label class="block text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-semibold">${m.prompt}</label>
+                <textarea rows="3" class="neu-input" oninput="updateNote('${key}', this.value)" placeholder="Write your observation or record...">${escapeHtml(val)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const checksHtml = w.checkpoint.map((label, idx) => {
+        const key = `w${week}_c${idx}`;
+        const checked = Boolean(state.checks[key]);
+        return `
+          <label class="flex items-start gap-3 text-sm text-clarte-muted cursor-pointer">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', this.checked)" class="mt-1 accent-[#3a3836]" />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="neu-card p-8 sm:p-10 space-y-4">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">${w.milestone}</p>
+          <h2 class="font-serif text-3xl text-clarte-ink">Week ${w.week} · ${w.title}</h2>
+          <p class="text-sm text-clarte-ink leading-relaxed prose-measure"><strong class="font-medium">Outcome:</strong> ${w.outcome}</p>
+          <div class="neu-inset p-5 text-sm text-clarte-muted leading-relaxed prose-measure">
+            <strong class="text-clarte-ink font-medium">Central practice:</strong> ${w.practice}
+          </div>
+        </div>
+        <div class="space-y-4">${modsHtml}</div>
+        <div class="neu-card p-8 sm:p-10 space-y-4">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Week ${w.week} Checkpoint</p>
+          <h3 class="font-serif text-2xl text-clarte-ink">Review &amp; carry forward</h3>
+          <div class="space-y-2.5">${checksHtml}</div>
+        </div>
+      `;
     }
 
     function toggleAcc(button) {
@@ -820,122 +861,157 @@
       button.setAttribute('aria-expanded', String(!isOpen));
     }
 
-    function selectWeek(week) {
-      for (let i = 1; i <= 6; i++) {
-        document.getElementById('wt-' + i).classList.toggle('active', i === week);
-      }
-      const w = WEEKS[week];
-      document.getElementById('week-panel').innerHTML = `
-        <div class="prose-measure space-y-4">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Week 0${week}</p>
-          <h2 class="font-serif text-3xl text-clarte-ink">${w.title}</h2>
-          <p class="text-sm text-clarte-ink leading-relaxed"><strong class="font-medium">Focus:</strong> ${w.focus}</p>
-          <p class="text-sm text-clarte-muted leading-relaxed"><strong class="text-clarte-ink font-medium">Practice:</strong> ${w.activity}</p>
-          <p class="text-sm text-clarte-muted leading-relaxed"><strong class="text-clarte-ink font-medium">Outcome:</strong> ${w.outcome}</p>
-        </div>
-      `;
+    function updateNote(key, val) {
+      state.notes[key] = val;
+      saveState();
     }
 
-    function filterFaq(cat) {
-      document.querySelectorAll('[data-faq-cat]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.faqCat === cat);
-      });
-      document.querySelectorAll('#faq-list .acc-item').forEach(item => {
-        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
-      });
+    function toggleCheck(key, checked) {
+      state.checks[key] = checked;
+      saveState();
     }
 
-    /* Timer state */
-    const CIRCUMFERENCE = 2 * Math.PI * 82;
-    let totalSeconds = 5 * 60;
-    let remainingSeconds = totalSeconds;
-    let timerInterval = null;
-    let driftCount = 0;
+    function renderTracker() {
+      const rows = document.getElementById('tracker-rows');
+      rows.innerHTML = WEEKS.map((w, idx) => {
+        const rec = state.tracker[idx] || { started: false, attempted: false, reviewed: false };
+        return `
+          <div class="neu-inset p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-muted font-medium">${w.milestone}</p>
+              <h2 class="font-serif text-xl text-clarte-ink">Week ${w.week} · ${w.title}</h2>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs text-clarte-ink">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.started ? 'checked' : ''} onchange="setTracker(${idx}, 'started', this.checked)" /> Started</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.attempted ? 'checked' : ''} onchange="setTracker(${idx}, 'attempted', this.checked)" /> Practice attempted</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.reviewed ? 'checked' : ''} onchange="setTracker(${idx}, 'reviewed', this.checked)" /> Review recorded</label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-    function setDuration(mins) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      totalSeconds = mins * 60;
-      remainingSeconds = totalSeconds;
-      document.getElementById('dur-5').classList.toggle('active', mins === 5);
-      document.getElementById('dur-10').classList.toggle('active', mins === 10);
-      document.getElementById('timer-toggle').textContent = 'Start session';
-      document.getElementById('timer-state').textContent = 'Ready';
+    function setTracker(idx, field, val) {
+      state.tracker[idx][field] = val;
+      saveState();
+    }
+
+    function loadPlan() {
+      const p = state.plan;
+      document.getElementById('plan-block').value = p.block || '';
+      document.getElementById('plan-low').value = p.low || '';
+      document.getElementById('plan-env').value = p.env || '';
+      document.getElementById('plan-ifthen').value = p.ifthen || '';
+      document.getElementById('plan-return').value = p.returnNote || '';
+      document.getElementById('plan-review').value = p.review || '';
+    }
+
+    function savePlan() {
+      state.plan = {
+        block: document.getElementById('plan-block').value,
+        low: document.getElementById('plan-low').value,
+        env: document.getElementById('plan-env').value,
+        ifthen: document.getElementById('plan-ifthen').value,
+        returnNote: document.getElementById('plan-return').value,
+        review: document.getElementById('plan-review').value
+      };
+      saveState();
+    }
+
+    function resetNotesPrompt() {
+      if (!confirm('Clear all locally saved workbook notes, checkpoints, tracker marks and plan fields?')) return;
+      state = defaultState();
+      saveState();
+      renderWeek(currentWeek);
+      renderTracker();
+      loadPlan();
+    }
+
+    /* Timer */
+    const RING_LEN = 2 * Math.PI * 82;
+    let totalSec = 15 * 60;
+    let remSec = totalSec;
+    let intervalId = null;
+    let countI = 0;
+    let countE = 0;
+
+    function setTimerMins(mins) {
+      clearInterval(intervalId);
+      intervalId = null;
+      totalSec = mins * 60;
+      remSec = totalSec;
+      document.getElementById('timer-start-btn').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Ready';
       renderTimer();
     }
 
     function toggleTimer() {
-      const btn = document.getElementById('timer-toggle');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+      const btn = document.getElementById('timer-start-btn');
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
         btn.textContent = 'Resume';
-        document.getElementById('timer-state').textContent = 'Paused';
+        document.getElementById('timer-status').textContent = 'Paused';
         return;
       }
       btn.textContent = 'Pause';
-      document.getElementById('timer-state').textContent = 'In session';
-      timerInterval = setInterval(() => {
-        if (remainingSeconds > 0) {
-          remainingSeconds -= 1;
+      document.getElementById('timer-status').textContent = 'In session';
+      intervalId = setInterval(() => {
+        if (remSec > 0) {
+          remSec -= 1;
           renderTimer();
         } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          btn.textContent = 'Start session';
-          document.getElementById('timer-state').textContent = 'Completed';
+          clearInterval(intervalId);
+          intervalId = null;
+          btn.textContent = 'Start';
+          document.getElementById('timer-status').textContent = 'Completed';
         }
       }, 1000);
     }
 
     function resetTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      remainingSeconds = totalSeconds;
-      driftCount = 0;
-      document.getElementById('drift-log').textContent = 'Lapses noticed this session: 0';
-      document.getElementById('timer-toggle').textContent = 'Start session';
-      document.getElementById('timer-state').textContent = 'Ready';
+      clearInterval(intervalId);
+      intervalId = null;
+      remSec = totalSec;
+      countI = 0;
+      countE = 0;
+      document.getElementById('count-i').textContent = '0';
+      document.getElementById('count-e').textContent = '0';
+      document.getElementById('timer-start-btn').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Ready';
       renderTimer();
     }
 
-    function logDrift() {
-      driftCount += 1;
-      document.getElementById('drift-log').textContent = `Lapses noticed this session: ${driftCount}`;
+    function addLapse(type) {
+      if (type === 'I') {
+        countI += 1;
+        document.getElementById('count-i').textContent = String(countI);
+      } else {
+        countE += 1;
+        document.getElementById('count-e').textContent = String(countE);
+      }
     }
 
     function renderTimer() {
-      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
-      const s = String(remainingSeconds % 60).padStart(2, '0');
+      const m = String(Math.floor(remSec / 60)).padStart(2, '0');
+      const s = String(remSec % 60).padStart(2, '0');
       document.getElementById('timer-display').textContent = `${m}:${s}`;
-      const progress = totalSeconds ? (totalSeconds - remainingSeconds) / totalSeconds : 0;
-      document.getElementById('dial-ring').style.strokeDashoffset = String(CIRCUMFERENCE * progress);
+      const pct = totalSec ? (totalSec - remSec) / totalSec : 0;
+      document.getElementById('dial-ring').style.strokeDashoffset = String(RING_LEN * pct);
     }
 
-    function saveReflection() {
-      const val = document.getElementById('reflection-note').value.trim();
-      try { localStorage.setItem('clarte_reflection', val); } catch (_) {}
-      document.getElementById('reflection-status').textContent = 'Saved in this browser.';
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function openJoinModal() {
-      const modal = document.getElementById('join-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeJoinModal() {
-      const modal = document.getElementById('join-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    selectWeek(1);
+    renderWeek(1);
+    renderTracker();
+    loadPlan();
     renderTimer();
-    try {
-      const saved = localStorage.getItem('clarte_reflection');
-      if (saved) document.getElementById('reflection-note').value = saved;
-    } catch (_) {}
   </script>
 </body>
 </html>
